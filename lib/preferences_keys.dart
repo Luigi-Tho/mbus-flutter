@@ -4,4 +4,5 @@ class PrefKeys {
   static const selectedRoutes = 'selectedRoutes';
   static const routeInformation = 'routeInformation';
   static const darkModeEnabled = 'isDarkModeEnabled';
+  static const leftHandModeEnabled = 'isLeftHandModeEnabled';
 }

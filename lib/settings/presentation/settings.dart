@@ -152,11 +152,15 @@ class Settings extends ConsumerWidget {
     return _SettingsContent(
       colorblindModeIsEnabled: settings.isColorBlind,
       darkModeIsEnabled: settings.isDarkMode,
+      leftHandIsEnabled: settings.isLeftHandMode,
       onToggleColorblind: () async {
         await ref.read(settingsNotifierProvider.notifier).toggleColorBlind();
       },
       onToggleDarkMode: () async {
         await ref.read(settingsNotifierProvider.notifier).toggleDarkMode();
+      },
+      onToggleLeftHandMode: () async {
+        await ref.read(settingsNotifierProvider.notifier).toggleLeftHandMode();
       },
     );
   }
@@ -184,14 +188,18 @@ class SettingsSection extends StatelessWidget {
 class _SettingsContent extends StatelessWidget {
   final bool colorblindModeIsEnabled;
   final bool darkModeIsEnabled;
+  final bool leftHandIsEnabled;
   final VoidCallback onToggleColorblind;
   final VoidCallback onToggleDarkMode;
+  final VoidCallback onToggleLeftHandMode;
 
   const _SettingsContent({
     required this.colorblindModeIsEnabled,
     required this.darkModeIsEnabled,
+    required this.leftHandIsEnabled,
     required this.onToggleColorblind,
     required this.onToggleDarkMode,
+    required this.onToggleLeftHandMode,
   });
 
   @override
@@ -231,6 +239,8 @@ class _SettingsContent extends StatelessWidget {
                 "Dark Mode", darkModeIsEnabled, (v) => onToggleDarkMode()),
             SwitchOption("Colorblind Friendly", colorblindModeIsEnabled,
                 (v) => onToggleColorblind()),
+            SwitchOption("Left Hand Mode", leftHandIsEnabled,
+                (v) => onToggleLeftHandMode()),
           ]),
           SettingsSection("Questions or Feedback?"),
           ElevatedButton(

@@ -67,6 +67,8 @@ class SettingsNotifier extends _$SettingsNotifier {
       update((s) => s.copyWith(isDarkMode: !s.isDarkMode));
   Future<void> toggleColorBlind() async =>
       update((s) => s.copyWith(isColorBlind: !s.isColorBlind));
+  Future<void> toggleLeftHandMode() async =>
+      update((s) => s.copyWith(isLeftHandMode: !s.isLeftHandMode));
   Future<void> setHasOnboarded(bool v) async =>
       update((s) => s.copyWith(hasOnboarded: v));
 

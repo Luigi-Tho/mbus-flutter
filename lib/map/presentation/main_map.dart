@@ -71,7 +71,7 @@ class _MyLocationIcon extends StatelessWidget {
   }
 }
 
-class MapButtons extends StatelessWidget {
+class MapButtons extends ConsumerWidget {
   final Function(Set<RouteData>) onRouteButtonClick;
   final Function() onLocationClick;
 
@@ -81,7 +81,8 @@ class MapButtons extends StatelessWidget {
       required this.onLocationClick});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isLeftHand = ref.watch(settingsNotifierProvider).isLeftHandMode;
     return SafeArea(
         child: Container(
       padding: const EdgeInsets.all(16),
@@ -89,9 +90,10 @@ class MapButtons extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Expanded(
-            child: Container(),
-          ),
+          if (!isLeftHand) // TODO: change this to be a setting
+            Expanded(
+              child: Container(),
+            ),
           RouteChooser(onRouteButtonClick: onRouteButtonClick),
           MyLocationButton(onClick: onLocationClick)
         ],

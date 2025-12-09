@@ -8,6 +8,7 @@ abstract class Settings with _$Settings {
   const factory Settings({
     required bool isColorBlind,
     required bool isDarkMode,
+    required bool isLeftHandMode,
     required bool hasOnboarded,
     required Set<String> selectedRouteIds,
   }) = _Settings;
@@ -18,6 +19,7 @@ abstract class Settings with _$Settings {
   factory Settings.initial() => const Settings(
         isColorBlind: false,
         isDarkMode: false,
+        isLeftHandMode: false,
         hasOnboarded: true,
         selectedRouteIds: {},
       );
